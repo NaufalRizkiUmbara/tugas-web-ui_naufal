@@ -1,0 +1,157 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-24T15:47:19.998Z",
+    "end": "2026-12-24T15:47:29.519Z",
+    "duration": 9521,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d59a599d-a516-4afa-a40c-689a00753cd2",
+      "title": "",
+      "fullFile": "C:\\Users\\BARA\\Documents\\QA\\QAbatch19\\tugas-web-ui\\tests\\specs\\belajarBareng.spec.js",
+      "file": "\\tests\\specs\\belajarBareng.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "008d0933-a543-4c3c-859d-549e805a5f45",
+          "title": "Automation Belajar Bareng",
+          "fullFile": "C:\\Users\\BARA\\Documents\\QA\\QAbatch19\\tugas-web-ui\\tests\\specs\\belajarBareng.spec.js",
+          "file": "\\tests\\specs\\belajarBareng.spec.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"Automation Belajar Bareng\"",
+              "fullTitle": "Automation Belajar Bareng \"before each\" hook in \"Automation Belajar Bareng\"",
+              "timedOut": false,
+              "duration": 1140,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser(\"chrome\").build();\nlogin = new LoginPage(driver);\naddUser = new AddUserPage(driver);\nawait login.openBrowser();",
+              "err": {},
+              "uuid": "aa9f259d-031f-4cdd-bfbc-7656a43cca9f",
+              "parentUUID": "008d0933-a543-4c3c-859d-549e805a5f45",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after each\" hook in \"Automation Belajar Bareng\"",
+              "fullTitle": "Automation Belajar Bareng \"after each\" hook in \"Automation Belajar Bareng\"",
+              "timedOut": false,
+              "duration": 34,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) {\n    await driver.quit();\n}",
+              "err": {},
+              "uuid": "0bcd0a69-e8d3-403e-963f-f56dc2c46594",
+              "parentUUID": "008d0933-a543-4c3c-859d-549e805a5f45",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Success Login",
+              "fullTitle": "Automation Belajar Bareng Success Login",
+              "timedOut": false,
+              "duration": 562,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await login.inputUsername(\"belajarbareng\");\nawait login.inputPassword(\"belajarbareng\");\nawait login.clickSignInButton();\nconst isListDisplayed = await addUser.isListUsersDisplayed();\nassert.strictEqual(isListDisplayed, true);",
+              "err": {},
+              "uuid": "2bb82270-e8e9-4bd3-8f1e-2db961fe5ca4",
+              "parentUUID": "008d0933-a543-4c3c-859d-549e805a5f45",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Success Add User",
+              "fullTitle": "Automation Belajar Bareng Success Add User",
+              "timedOut": false,
+              "duration": 3449,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 1. Login dulu\nawait login.inputUsername(\"belajarbareng\");\nawait login.inputPassword(\"belajarbareng\");\nawait login.clickSignInButton();\n// 2. Pastikan sudah masuk ke halaman List Users, lalu klik tombol Add +\nawait addUser.isListUsersDisplayed();\nawait addUser.clickAddButton();\n\n       // 3. Isi form dan klik Submit\nconst testUsername = \"BaraQA\";\nconst testAge = \"25\";\nawait addUser.fillAddUserForm(testUsername, testAge);\nawait addUser.clickSubmitButton();\n// Beri jeda sebentar supaya proses simpan ke server selesai\nawait driver.sleep(2000);\n// 4. Pindah ke halaman /users untuk cek apakah user baru sudah muncul di daftar\nawait driver.get(\"https://belajar-bareng.onrender.com/users\");\nconst usersText = await addUser.getUsersListText();\nassert.ok(usersText.includes(testUsername));",
+              "err": {},
+              "uuid": "5aa2be3e-0621-452b-ab1e-b8ee0a43b4df",
+              "parentUUID": "008d0933-a543-4c3c-859d-549e805a5f45",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2bb82270-e8e9-4bd3-8f1e-2db961fe5ca4",
+            "5aa2be3e-0621-452b-ab1e-b8ee0a43b4df"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4011,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "12.0.3"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
